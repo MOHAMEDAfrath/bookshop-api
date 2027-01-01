@@ -1,11 +1,14 @@
 using BookshopApi.Books;
 using BookshopApi.Data;
+using BookshopApi.Orders;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<BookshopDb>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("Bookshop")));
+
+builder.Services.AddScoped<OrderEmailSender>();
 
 var app = builder.Build();
 
