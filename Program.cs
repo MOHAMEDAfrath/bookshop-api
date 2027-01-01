@@ -7,6 +7,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<BookshopDb>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("Bookshop")));
 
+builder.Services.AddScoped<PriceCache>();
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
